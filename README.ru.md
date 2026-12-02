@@ -42,6 +42,23 @@
 - **Удерживать `/`** — аим по умолчанию.
 - **Players** в меню — включение и настройка ВХ.
 
+## Скриншоты
+<img width="1430" height="453" alt="image" src="https://github.com/user-attachments/assets/21572320-2d9b-4492-b0fc-2bcde674781f" />
+<img width="2044" height="421" alt="image" src="https://github.com/user-attachments/assets/6fcb82aa-a4d5-4d5a-83c8-276191070306" />
+<img width="2548" height="1324" alt="image" src="https://github.com/user-attachments/assets/d5cdfff7-b375-416b-a9f4-a65231647145" />
+<img width="2274" height="699" alt="image" src="https://github.com/user-attachments/assets/73df73df-f61a-46ee-b513-3ee4845e6957" />
+<img width="2233" height="1059" alt="image" src="https://github.com/user-attachments/assets/aa1b8746-5fdd-4d25-9156-980e7035e2d3" />
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/b5872a4c-146a-4d5c-afd0-8418096d6d38" />
+<img width="1696" height="994" alt="image" src="https://github.com/user-attachments/assets/47a8968b-a91a-4715-be60-25c079a81b5f" />
+<img width="2261" height="1316" alt="image" src="https://github.com/user-attachments/assets/820ff5aa-5ac6-4383-b539-03c678d6c627" />
+<img width="2284" height="1218" alt="image" src="https://github.com/user-attachments/assets/3641c85e-c34e-4628-b867-f66c314706e0" />
+<img width="1889" height="819" alt="image" src="https://github.com/user-attachments/assets/46f7b2f3-53b1-4aa0-b561-6026349ac3b4" />
+
+## Configuration
+Этот трейнер интегрируется в систему команд, поэтому вы можете легко настраивать функции с помощью встроенной консоли:
+<img width="1404" height="1294" alt="image" src="https://github.com/user-attachments/assets/002c4077-28b3-49ac-ad16-e1302e5133d5" />
+
+
 ## Удаление / откат
 
 На закрытой игре убери две DLL из `BepInEx/plugins/SailroTrainer/` и файл `EscapeFromTarkov_Data/outline`. Если заменял старые файлы, восстанови их из резервной копии. Затем можно вернуть предыдущий трейнер и его настройки. Сохранения не затрагиваются.
