@@ -6,6 +6,8 @@ This is an unofficial compatibility port of [sailro/EscapeFromTarkov-Trainer](ht
 
 I used sailro's trainer as the foundation because the original project was discontinued, and adapted its source to a newer SPT installation. The original trainer, its features and design belong to sailro and the upstream contributors. This repository contains my community compatibility work, it is not an official sailro release.
 
+**[Download the ready-to-use ZIP](https://github.com/cortezi4/EscapeFromTarkov-Trainer-SPT-4.1.6/releases/latest/download/Sailro-Trainer-SPT-4.1.6.zip) · [Installation](#simple-installation--no-installer-needed)**
+
 ## Target and test status
 
 | Component | Target |
@@ -39,23 +41,42 @@ The maintainer reports successful testing in an offline raid on this installatio
 
 This is the upstream feature set, not a claim that every option has been tested in this port. For the **complete original feature and console-command tables**, see [the preserved upstream README](docs/UPSTREAM-README.md). Its old version numbers, installer links and build instructions describe upstream, not this port.
 
-## Installation
+## Simple installation — no installer needed
 
-1. Close the SPT client. Back up any existing trainer files and configuration.
-2. Disable other aiming/ESP trainers, including Zielhilfe or Tarkov Override, before testing this one.
-3. Extract the release ZIP into the **SPT game root containing `EscapeFromTarkov.exe`**, preserving its layout:
+**Do not run an EXE installer. You do not need to compile anything or install the .NET SDK to use the release. Just copy the ready-made files.**
 
-   ```text
-   BepInEx/plugins/SailroTrainer/NLog.EFT.Trainer.dll
-   BepInEx/plugins/SailroTrainer/spt-efttrainer.dll
-   EscapeFromTarkov_Data/outline
-   ```
+1. **[Download Sailro-Trainer-SPT-4.1.6.zip](https://github.com/cortezi4/EscapeFromTarkov-Trainer-SPT-4.1.6/releases/latest/download/Sailro-Trainer-SPT-4.1.6.zip).** Under **Releases → Assets**, choose this ZIP. **Code → Download ZIP** and the **Source code** downloads are not the ready-to-use mod.
+2. **Close the game.** Initialize a brand-new SPT installation once before installing. Disable and back up other aiming/ESP trainers such as Zielhilfe or Tarkov Override.
+3. **Find your SPT game folder:** the directory containing `EscapeFromTarkov.exe`, `BepInEx` and `EscapeFromTarkov_Data`, for example `D:\Games\SPT`. Do not use your live EFT installation.
+4. **Extract the ZIP into a temporary folder.** Find the `BepInEx` and `EscapeFromTarkov_Data` folders inside.
+5. **Copy both folders into your SPT game root.** Merge them with the existing folders; do not delete the game's existing folders. Back up existing trainer DLLs or `outline` before overwriting.
+6. **Check these exact destinations.** Do not leave an extra archive-name folder between the game root and `BepInEx`.
 
-4. Start SPT normally. **Right Alt** opens the trainer menu. The upstream default aim hold key is **Slash `/`**. Configure player ESP in **Players**; review settings before use.
+```text
+YOUR SPT GAME FOLDER/
+├── EscapeFromTarkov.exe                 (already installed)
+├── BepInEx/
+│   └── plugins/
+│       └── SailroTrainer/
+│           ├── NLog.EFT.Trainer.dll     (from the ZIP)
+│           └── spt-efttrainer.dll       (from the ZIP)
+└── EscapeFromTarkov_Data/
+    └── outline                         (from the ZIP, no extension)
+```
 
-If Windows asks to overwrite an existing `outline` asset or trainer DLL, back it up first. No profiles, saves, presets, API keys or personal settings are supplied.
+| File | Destination relative to the SPT game root |
+|---|---|
+| `NLog.EFT.Trainer.dll` | `BepInEx/plugins/SailroTrainer/` |
+| `spt-efttrainer.dll` | `BepInEx/plugins/SailroTrainer/` |
+| `outline` | `EscapeFromTarkov_Data/` |
 
-## Build from source
+Create `SailroTrainer` if it does not exist. These files do **not** go into `SPT_Runtime/user/mods`. Do not double-click DLLs: the game loads them.
+
+7. **Start your server and game normally through your SPT launcher. Right Alt opens the menu; hold Slash `/` for the default aim control. Enable/configure ESP under Players.**
+
+The documentation and license files do not affect loading. No game EXE, proprietary DLLs, saves, profiles or personal settings are included.
+
+## Build from source — developers only
 
 Install .NET SDK 10 and use an already initialized SPT 4.1.6 installation. From this repository:
 

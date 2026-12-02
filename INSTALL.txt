@@ -1,0 +1,71 @@
+## Установка за пару минут
+
+**Никакой EXE-установщик запускать не нужно. Сборка и .NET SDK для установки не нужны — достаточно скопировать готовые файлы.**
+
+1. **[Скачай готовый архив Sailro-Trainer-SPT-4.1.6.zip](https://github.com/cortezi4/EscapeFromTarkov-Trainer-SPT-4.1.6/releases/latest/download/Sailro-Trainer-SPT-4.1.6.zip).** На странице Releases открой **Assets** и выбери именно этот ZIP. **Code → Download ZIP** и архивы **Source code** содержат исходники, а не готовый мод.
+2. **Закрой игру.** Если SPT ещё ни разу не запускалась, сначала запусти её обычным способом хотя бы до меню и закрой. Отключи другие трейнеры с аимом/ВХ, например Zielhilfe и Tarkov Override; сохрани их отдельно, чтобы можно было вернуть.
+3. **Найди папку своей SPT.** Это папка с `EscapeFromTarkov.exe`. В ней уже должны быть `BepInEx` и `EscapeFromTarkov_Data`. Пример: `D:\Games\SPT`. Используй именно копию SPT, а не папку сетевого Tarkov.
+4. **Распакуй скачанный ZIP в отдельную временную папку.** Внутри будут папки `BepInEx` и `EscapeFromTarkov_Data`.
+5. **Скопируй обе папки в корень SPT** — туда, где `EscapeFromTarkov.exe`. Windows объединит их с существующими папками. Если предлагает заменить старые файлы трейнера или `outline`, сначала сохрани их копию. Не удаляй целиком существующие папки игры.
+6. **Проверь три итоговых файла** по схеме ниже. Если получилась лишняя папка `Sailro-Trainer-SPT-4.1.6` между корнем игры и `BepInEx`, перенеси её содержимое на уровень выше.
+7. **Запускай сервер и игру как обычно через свой SPT Launcher.** Правый **Alt** — меню трейнера, удержание **/** — аим по умолчанию. ВХ включается и настраивается в **Players**.
+
+```text
+ПАПКА ТВОЕЙ SPT/
+├── EscapeFromTarkov.exe                 ← уже есть, не из архива
+├── BepInEx/
+│   └── plugins/
+│       └── SailroTrainer/
+│           ├── NLog.EFT.Trainer.dll     ← из архива
+│           └── spt-efttrainer.dll       ← из архива
+└── EscapeFromTarkov_Data/
+    └── outline                         ← из архива, без расширения
+```
+
+Если копируешь файлы по одному:
+
+| Файл из архива | Куда положить относительно папки SPT |
+|---|---|
+| `NLog.EFT.Trainer.dll` | `BepInEx/plugins/SailroTrainer/` |
+| `spt-efttrainer.dll` | `BepInEx/plugins/SailroTrainer/` |
+| `outline` | `EscapeFromTarkov_Data/` |
+
+Папку `SailroTrainer` можно создать вручную, если её нет. В `SPT_Runtime/user/mods` эти файлы класть не нужно. DLL не открывают двойным щелчком: игра загружает их сама.
+
+Описания, `docs` и `LICENSE` не влияют на загрузку мода. Сейвов, профилей, игровых библиотек и личных настроек в архиве нет.
+
+
+## Simple installation — no installer needed
+
+**Do not run an EXE installer. You do not need to compile anything or install the .NET SDK to use the release. Just copy the ready-made files.**
+
+1. **[Download Sailro-Trainer-SPT-4.1.6.zip](https://github.com/cortezi4/EscapeFromTarkov-Trainer-SPT-4.1.6/releases/latest/download/Sailro-Trainer-SPT-4.1.6.zip).** Under **Releases → Assets**, choose this ZIP. **Code → Download ZIP** and the **Source code** downloads are not the ready-to-use mod.
+2. **Close the game.** Initialize a brand-new SPT installation once before installing. Disable and back up other aiming/ESP trainers such as Zielhilfe or Tarkov Override.
+3. **Find your SPT game folder:** the directory containing `EscapeFromTarkov.exe`, `BepInEx` and `EscapeFromTarkov_Data`, for example `D:\Games\SPT`. Do not use your live EFT installation.
+4. **Extract the ZIP into a temporary folder.** Find the `BepInEx` and `EscapeFromTarkov_Data` folders inside.
+5. **Copy both folders into your SPT game root.** Merge them with the existing folders; do not delete the game's existing folders. Back up existing trainer DLLs or `outline` before overwriting.
+6. **Check these exact destinations.** Do not leave an extra archive-name folder between the game root and `BepInEx`.
+
+```text
+YOUR SPT GAME FOLDER/
+├── EscapeFromTarkov.exe                 (already installed)
+├── BepInEx/
+│   └── plugins/
+│       └── SailroTrainer/
+│           ├── NLog.EFT.Trainer.dll     (from the ZIP)
+│           └── spt-efttrainer.dll       (from the ZIP)
+└── EscapeFromTarkov_Data/
+    └── outline                         (from the ZIP, no extension)
+```
+
+| File | Destination relative to the SPT game root |
+|---|---|
+| `NLog.EFT.Trainer.dll` | `BepInEx/plugins/SailroTrainer/` |
+| `spt-efttrainer.dll` | `BepInEx/plugins/SailroTrainer/` |
+| `outline` | `EscapeFromTarkov_Data/` |
+
+Create `SailroTrainer` if it does not exist. These files do **not** go into `SPT_Runtime/user/mods`. Do not double-click DLLs: the game loads them.
+
+7. **Start your server and game normally through your SPT launcher. Right Alt opens the menu; hold Slash `/` for the default aim control. Enable/configure ESP under Players.**
+
+The documentation and license files do not affect loading. No game EXE, proprietary DLLs, saves, profiles or personal settings are included.

@@ -12,7 +12,7 @@ try {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot "SPT41\Loader\bin\Release\netstandard2.1\$name") -Destination (Join-Path $stage "BepInEx\plugins\SailroTrainer\$name")
     }
     Copy-Item -LiteralPath 'Files\outline' -Destination (Join-Path $stage 'EscapeFromTarkov_Data\outline')
-    foreach($name in @('LICENSE','README.md','README.ru.md')){Copy-Item -LiteralPath $name -Destination (Join-Path $stage $name)}
+    foreach($name in @('LICENSE','README.md','README.ru.md','INSTALL.txt')){Copy-Item -LiteralPath $name -Destination (Join-Path $stage $name)}
     New-Item -ItemType Directory -Force -Path (Join-Path $stage 'docs') | Out-Null
     Copy-Item -LiteralPath 'docs\UPSTREAM-README.md' -Destination (Join-Path $stage 'docs\UPSTREAM-README.md')
     $zip=Join-Path $PSScriptRoot 'packages\Sailro-Trainer-SPT-4.1.6.zip'
