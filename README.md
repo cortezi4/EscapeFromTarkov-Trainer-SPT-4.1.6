@@ -1,4 +1,4 @@
-<img width="1430" height="453" alt="image" src="https://github.com/user-attachments/assets/8720bcec-09ec-4c29-b031-3d60ea4186c3" /># Sailro Trainer — SPT 4.1.6
+# Sailro Trainer — SPT 4.1.6
 
 **Ready-to-use package. No EXE installer, compilation or SDK required.**
 
@@ -47,7 +47,7 @@ Create `SailroTrainer` if needed. These files do **not** go into `SPT_Runtime/us
 Close the game, remove the two trainer DLLs and `EscapeFromTarkov_Data/outline`, then restore any files you backed up before installation. You can re-enable your previous trainer and restore its settings. Saves are not included or modified by the installation package.
 
 ## Screenshots
-
+<img width="1430" height="453" alt="image" src="https://github.com/user-attachments/assets/8720bcec-09ec-4c29-b031-3d60ea4186c3" />
 <img width="1430" height="453" alt="image" src="https://github.com/user-attachments/assets/21572320-2d9b-4492-b0fc-2bcde674781f" />
 <img width="2044" height="421" alt="image" src="https://github.com/user-attachments/assets/6fcb82aa-a4d5-4d5a-83c8-276191070306" />
 <img width="2548" height="1324" alt="image" src="https://github.com/user-attachments/assets/d5cdfff7-b375-416b-a9f4-a65231647145" />
@@ -60,60 +60,8 @@ Close the game, remove the two trainer DLLs and `EscapeFromTarkov_Data/outline`,
 <img width="1889" height="819" alt="image" src="https://github.com/user-attachments/assets/46f7b2f3-53b1-4aa0-b561-6026349ac3b4" />
 
 ## Configuration
-<img width="1404" height="1294" alt="image" src="https://github.com/user-attachments/assets/002c4077-28b3-49ac-ad16-e1302e5133d5" />
-
 This trainer hooks into the command system, so you can easily setup features using the built-in console:
-
-Command	Values	Default	Description
-ammo	on or off	off	Enable/Disable unlimited ammo
-autogun	on or off	off	Enable/Disable automatic gun mode
-crosshair	on or off	off	Show/Hide crosshair
-dump			Dump game state for analysis
-durability	on or off	off	Enable/Disable maximum durability
-examine	on or off	off	Enable/Disable all item examined
-exfil	on or off	on	Show/Hide exfiltration points
-fovchanger	on or off	off	Change FOV value
-ghost	on or off	off	Enable/Disable ghost mode
-grenade	on or off	off	Show/Hide grenades
-health	on or off	off	Enable/Disable full health
-hits	on or off	off	Show/Hide hit markers
-hud	on or off	on	Show/Hide hud
-interact	on or off	off	Enable/Disable interaction changes
-list	[name] or *		List lootable items
-listr	[name] or *		List only rare lootable items
-listsr	[name] or *		List only super rare lootable items
-load			Load settings from trainer.ini
-loadtl	[filename]		Load current tracklist from file
-loot	on or off		Show/Hide tracked items
-night	on or off	off	Enable/Disable night vision
-nocoll	on or off	off	Disable/Enable physical collisions
-noflash	on or off	off	Disable/Enable flash/eyeburn effects
-nomal	on or off	off	Disable/Enable weapon malfunctions
-norecoil	on or off	off	Disable/Enable recoil
-nosway	on or off	off	Disable/Enable sway
-novisor	on or off	off	Disable/Enable visor
-players	on or off	on	Show/hide players
-quest	on or off	off	Show/Hide quest POI
-radar	on or off	off	Show/Hide radar
-save			Save settings to trainer.ini
-savetl	[filename]		Save current tracklist to file
-spawn	[name]		Spawn object in front of player
-spawnbot	[name] or *		Spawn a bot, ex spawnbot bossKilla
-spawnhi			Spawn required hideout items
-spawnqi			Spawn items-to-find in active quests
-stamina	on or off	off	Enable/Disable unlimited stamina
-stash	on or off	off	Show/Hide stashes
-status			Show status of all features
-template	[name]		Search for templates by short/name
-thermal	on or off	off	Enable/Disable thermal vision
-track	[name] or *		Track all items matching name
-track	[name] <color>		Ex: track roler red
-track	[name] <rgba>		Ex: track roler [1,1,1,0.5]
-trackr	same as track		Track rare items only
-tracksr	same as track		Track super rare items only
-tracklist			Show tracked items
-untrack	[name] or *		Untrack a name or * for all
-wallshoot	on or off	on	Enable/Disable shoot through walls
+<img width="1404" height="1294" alt="image" src="https://github.com/user-attachments/assets/002c4077-28b3-49ac-ad16-e1302e5133d5" />
 
 ## Credits
 
