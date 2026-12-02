@@ -4,7 +4,7 @@
 
 This is an unofficial compatibility port of [sailro/EscapeFromTarkov-Trainer](https://github.com/sailro/EscapeFromTarkov-Trainer), based on upstream commit `fe4dcb411580538c49979c1459de2f54afcb1435`.
 
-I used sailro's trainer as the foundation because the original project was discontinued, and adapted its source to a newer SPT installation. The original trainer, its features and design belong to sailro and the upstream contributors. This repository contains my community compatibility work, prepared with assistance from OpenAI Codex; it is not an official sailro release.
+I used sailro's trainer as the foundation because the original project was discontinued, and adapted its source to a newer SPT installation. The original trainer, its features and design belong to sailro and the upstream contributors. This repository contains my community compatibility work, it is not an official sailro release.
 
 ## Target and test status
 
