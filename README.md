@@ -47,7 +47,6 @@ Create `SailroTrainer` if needed. These files do **not** go into `SPT_Runtime/us
 Close the game, remove the two trainer DLLs and `EscapeFromTarkov_Data/outline`, then restore any files you backed up before installation. You can re-enable your previous trainer and restore its settings. Saves are not included or modified by the installation package.
 
 ## Screenshots
-<img width="1430" height="453" alt="image" src="https://github.com/user-attachments/assets/8720bcec-09ec-4c29-b031-3d60ea4186c3" />
 <img width="1430" height="453" alt="image" src="https://github.com/user-attachments/assets/21572320-2d9b-4492-b0fc-2bcde674781f" />
 <img width="2044" height="421" alt="image" src="https://github.com/user-attachments/assets/6fcb82aa-a4d5-4d5a-83c8-276191070306" />
 <img width="2548" height="1324" alt="image" src="https://github.com/user-attachments/assets/d5cdfff7-b375-416b-a9f4-a65231647145" />
