@@ -1,146 +1,83 @@
+# EscapeFromTarkov Trainer — SPT 4.1.6 community port
 
-# EscapeFromTarkov-Trainer
+Русское описание ниже: [README.ru.md](README.ru.md).
 
-[![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-lightgrey?logo=github&style=flat-square)](https://github.com/sponsors/sailro)
+This is an unofficial compatibility port of [sailro/EscapeFromTarkov-Trainer](https://github.com/sailro/EscapeFromTarkov-Trainer), based on upstream commit `fe4dcb411580538c49979c1459de2f54afcb1435`.
 
-# This project has been discontinued
-> After 5 years of proud service, this project has been discontinued. With the release of version 1.0 and, above all, the switch to IL2CPP technology, internal modding is going to be completely different (and much more complex).
-> It has been really interesting to find techniques for modding the game, compiling on the go and allowing features to be added easily. Thanks !
+I used sailro's trainer as the foundation because the original project was discontinued, and adapted its source to a newer SPT installation. The original trainer, its features and design belong to sailro and the upstream contributors. This repository contains my community compatibility work, prepared with assistance from OpenAI Codex; it is not an official sailro release.
 
-*I'm not responsible for any consequences that result from using this code. BattleState / BattlEye will ban you if you try to use it 'live'. Use it safely offline with [SPT](https://sp-tarkov.com/).*
+## Target and test status
 
-***TLDR => Use the [Universal Installer](https://github.com/sailro/EscapeFromTarkov-Trainer/releases).*** Default key for in-game GUI is `Right-Alt`.
+| Component | Target |
+|---|---|
+| SPT | **4.1.6** |
+| EFT client | **0.16.9.5.40743** |
+| Runtime | SPT's BepInEx / Unity Mono |
+| Build tools | .NET SDK 10; output targets .NET Standard 2.1 |
 
-`master` branch can build against `EFT 0.16.9.40087` (tested with [`SPT Version 4.0.4`](https://hub.sp-tarkov.com/files/file/16-spt/#versions)). If you are looking for another version, see [`branches`](https://github.com/sailro/EscapeFromTarkov-Trainer/branches) and [`releases`](https://github.com/sailro/EscapeFromTarkov-Trainer/releases).
+The maintainer reports successful testing in an offline raid on this installation, including aiming and ESP. The core trainer and BepInEx loader compile against the installed game libraries. This is a local user test, not a complete regression test: every feature, map, optic and combination of mods has not been validated. Other SPT/EFT versions are not confirmed.
 
-> If you want to compile the code yourself, make sure you cleaned-up your solution properly after upgrading your EFT/sptarkov bits (even removing `bin` and `obj` folders) and check all your references.
+**Offline SPT against AI only. Do not install into live Escape from Tarkov.** No anti-cheat bypass, kernel driver or Windows security changes are required.
 
-> If you are using `SPT`, please make sure you have run the game at least once before compiling/installing the trainer. `SPT` is patching binaries during the first run, and we need to compile against those patched binaries.
+## What changed
 
-> The typical issue when something is out of sync is that the game will freeze at the startup screen with type/tokens errors in `%LOCALAPPDATA%Low\Battlestate Games\EscapeFromTarkov\Player.log`
+- Added portable SDK-style projects under `SPT41/`, using the libraries from your own SPT directory. Game DLLs are not redistributed.
+- Mapped renamed item, ammunition, magazine, grenade, quest, damage, shot and resource-factory classes to the types present in this SPT build.
+- Updated `ShotEffector.AimingConfiguration_0` to `AimingConfig`.
+- Updated corpse identification to `CorpseItemController`; spawned loose items use `ItemController`.
+- Kept the upstream aimbot and player ESP implementations. They were **not removed** to make compilation succeed.
+- Preserved the upstream MIT license, history and full documentation. The historical installer publishing workflow is retained as an inactive reference in `docs/`.
 
-## Features
+## Features inherited from upstream
 
-| trainer.ini section       | GUI/console  | Description |
-|---------------------------|--------------|-------------|
-| `Aimbot`                  | `aimbot`     | Aimbot (distance, smoothness, silent aim with speed factor and shot delay, fov radius, fov circle). |
-| `AirDrop`                 | `airdrop`    | Triggers an airdrop at the player's location. |
-| `Ammunition`              | `ammo`       | Unlimited ammo. |
-| `AutomaticGun`            | `autogun`    | Force all guns (even bolt action guns) to use automatic firing mode with customizable fire rate. |
-| `Commands`                | `commands`   | Popup window to enable/disable all features (use right-alt or setup your own key in [trainer.ini](#sample-trainerini-configuration-file)). |
-| `CrossHair`               | `crosshair`  | Crosshair with customizable size, color, thickness and auto-hide feature when aiming. |
-| `Durability`              | `durability` | Maximum durability of items. |
-| `Examine`                 | `examine`    | All items already examined. Instant search. |
-| `ExfiltrationPoints`      | `exfil`      | Exfiltration points with customizable colors given eligibility, status filter, distance. |
-| `FovChanger`              | `fovchanger` | Change Field Of View (FOV). |
-| `FreeCamera`              | `camera`     | Free camera with fast mode and teleportation. |
-| `Ghost`                   | `ghost`      | Stop bots from seeing you. |
-| `Grenades`                | `grenade`    | Grenades outline. |
-| `Health`                  | `health`     | Full health, prevent any damage (so even when falling), keep energy and hydration at maximum. |
-| `Hits`                    | `hits`       | Hit markers (hit, armor, health with configurable colors). |
-| `Hud`                     | `hud`        | HUD (compass, ammo left in chamber / magazine, fire mode, coordinates). |
-| `Interact`                | `interact`   | Change distance for loot/door interaction. |
-| `LootableContainers`      | `stash`      | Hidden/special stashes like buried barrels, ground caches, air drops or corpses. |
-| `LootItems`               | `loot`       | List all lootable items and track any item by name or rarity or in-game wishlist in raid (even in containers and corpses). |
-| `Map`                     | `map`        | Full screen map with radar esp. |
-| `Mortar`                  | `mortar`     | Triggers a mortar strike at the player's location. |
-| `NightVision`             | `night`      | Night vision. |
-| `NoCollision`             | `nocoll`     | No physical collisions, making you immune to bullets, grenades and barbed wires. |
-| `NoFlash`                 | `noflash`    | No persistent flash or eye-burn effect after a flash grenade. |
-| `NoMalfunctions`          | `nomal`      | No weapon malfunctions: no misfires or failures to eject or feed. No jammed bolts or overheating. |
-| `NoRecoil`                | `norecoil`   | No recoil. |
-| `NoSway`                  | `nosway`     | No sway. |
-| `NoVisor`                 | `novisor`    | No visor, so even when using a face shield-visor you won't see it. |
-| `Players`                 | `players`    | Players (you'll see Bear/Boss/Cultist/Scav/Usec with configurable colors through walls). Charms, boxes, info (weapon and health), skeletons and distance. |
-| `Quests`                  | `quest`      | Locations for taking/placing quest items. Only items related to your started quests are displayed. |
-| `QuickThrow`              | `quickthrow` | Quick-throw grenades. |
-| `Radar`                   | `radar`      | 2D radar. |
-| `Skills`                  | `skills`     | All skills to Elite level (51) and all weapons mastering to level 3. |
-| `Speed`                   | `speed`      | Speed boost to be able to go through walls/objects, or to move faster. Be careful to not kill yourself. |
-| `Stamina`                 | `stamina`    | Unlimited stamina. |
-| `ThermalVision`           | `thermal`    | Thermal vision. |
-| `Train`                   | `train`      | Summon train on compatible maps like Reserve or Lighthouse. |
-| `WallShoot`               | `wallshoot`  | Shoot through wall/helmet/vest/material with maximum penetration and minimal deviation/ricochet. |
-| `Weather`                 | `weather`    | Clear weather. |
-| `WorldInteractiveObjects` | `opener`     | Door/Keycard reader/Car unlocker. |
+- Aimbot, adjustable distance, smoothing, FOV and optional silent aim.
+- Enemy ESP: boxes, skeletons, information, distance and model outlines/chams.
+- Radar, map, loot/container and quest-object markers.
+- Free camera, teleportation and movement utilities.
+- Health, stamina, ammunition, recoil, sway and weapon utilities.
+- Item spawning, interaction, weather and other sandbox tools.
 
-You can Load/Save all settings using the `console` or the `GUI`.
+This is the upstream feature set, not a claim that every option has been tested in this port. For the **complete original feature and console-command tables**, see [the preserved upstream README](docs/UPSTREAM-README.md). Its old version numbers, installer links and build instructions describe upstream, not this port.
 
-![Players](https://user-images.githubusercontent.com/638167/222186879-a88a267e-16ba-4532-85ec-8cb385737947.png)
-![Radar](https://user-images.githubusercontent.com/638167/222524208-589dc7ff-f053-4b0c-902b-49fa8d1f7ddd.png)
-![Map](https://user-images.githubusercontent.com/769465/224330696-d09960a2-8940-4980-8489-0533b44534f9.png)
-![Exfils](https://user-images.githubusercontent.com/638167/135586735-143ab160-ca20-4ec9-8ad4-9ce7bde58295.png)
-![Loot](https://user-images.githubusercontent.com/638167/135587083-938a3d9b-2082-4231-9fa8-e7807ad4a3d1.png)
-![Quests](https://user-images.githubusercontent.com/638167/121975175-d8d91c00-cd35-11eb-86cd-6b49360fe370.png)
-![Stashes](https://user-images.githubusercontent.com/638167/135586933-4cf57740-aff2-47c8-9cec-94e2eb062dd0.png)
-![Track](https://user-images.githubusercontent.com/638167/222189119-f25413a7-511b-43cf-b6d8-a57320347034.png)
-![NightVision](https://user-images.githubusercontent.com/638167/135586268-c175e999-a60d-40db-9960-06cdf5fe27d7.png)
-![Popup](https://user-images.githubusercontent.com/638167/222188079-3ddb81e2-fb4c-446d-8716-5f54a40ad01b.png)
+## Installation
 
-## Easy and automatic installation
+1. Close the SPT client. Back up any existing trainer files and configuration.
+2. Disable other aiming/ESP trainers, including Zielhilfe or Tarkov Override, before testing this one.
+3. Extract the release ZIP into the **SPT game root containing `EscapeFromTarkov.exe`**, preserving its layout:
 
-Simply use the [Universal Installer](https://github.com/sailro/EscapeFromTarkov-Trainer/releases).
+   ```text
+   BepInEx/plugins/SailroTrainer/NLog.EFT.Trainer.dll
+   BepInEx/plugins/SailroTrainer/spt-efttrainer.dll
+   EscapeFromTarkov_Data/outline
+   ```
 
-## Configuration
+4. Start SPT normally. **Right Alt** opens the trainer menu. The upstream default aim hold key is **Slash `/`**. Configure player ESP in **Players**; review settings before use.
 
-![console](https://user-images.githubusercontent.com/638167/149630825-7d76b102-0836-4eb9-a27f-d33fb519452f.png)
+If Windows asks to overwrite an existing `outline` asset or trainer DLL, back it up first. No profiles, saves, presets, API keys or personal settings are supplied.
 
-This trainer hooks into the command system, so you can easily setup features using the built-in console:
+## Build from source
 
-| Command    | Values              | Default | Description                          |
-|------------|---------------------|---------|--------------------------------------|
-| ammo       | `on` or `off`       | `off`   | Enable/Disable unlimited ammo        |
-| autogun    | `on` or `off`       | `off`   | Enable/Disable automatic gun mode    |
-| crosshair  | `on` or `off`       | `off`   | Show/Hide crosshair                  |
-| dump       |                     |         | Dump game state for analysis         |
-| durability | `on` or `off`       | `off`   | Enable/Disable maximum durability    |
-| examine    | `on` or `off`       | `off`   | Enable/Disable all item examined     |
-| exfil      | `on` or `off`       | `on`    | Show/Hide exfiltration points        |
-| fovchanger | `on` or `off`       | `off`   | Change FOV value                     |
-| ghost      | `on` or `off`       | `off`   | Enable/Disable ghost mode            |
-| grenade    | `on` or `off`       | `off`   | Show/Hide grenades                   |
-| health     | `on` or `off`       | `off`   | Enable/Disable full health           |
-| hits       | `on` or `off`       | `off`   | Show/Hide hit markers                |
-| hud        | `on` or `off`       | `on`    | Show/Hide hud                        |
-| interact   | `on` or `off`       | `off`   | Enable/Disable interaction changes   |
-| list       | `[name]` or `*`     |         | List lootable items                  |
-| listr      | `[name]` or `*`     |         | List only rare lootable items        |
-| listsr     | `[name]` or `*`     |         | List only super rare lootable items  |
-| load       |                     |         | Load settings from `trainer.ini`     |
-| loadtl     | `[filename]`        |         | Load current tracklist from file     |
-| loot       | `on` or `off`       |         | Show/Hide tracked items              |
-| night      | `on` or `off`       | `off`   | Enable/Disable night vision          |
-| nocoll     | `on` or `off`       | `off`   | Disable/Enable physical collisions   |
-| noflash    | `on` or `off`       | `off`   | Disable/Enable flash/eyeburn effects |
-| nomal      | `on` or `off`       | `off`   | Disable/Enable weapon malfunctions   |
-| norecoil   | `on` or `off`       | `off`   | Disable/Enable recoil                |
-| nosway     | `on` or `off`       | `off`   | Disable/Enable sway                  |
-| novisor    | `on` or `off`       | `off`   | Disable/Enable visor                 |
-| players    | `on` or `off`       | `on`    | Show/hide players                    |
-| quest      | `on` or `off`       | `off`   | Show/Hide quest POI                  |
-| radar      | `on` or `off`       | `off`   | Show/Hide radar                      |
-| save       |                     |         | Save settings to `trainer.ini`       |
-| savetl     | `[filename]`        |         | Save current tracklist to file       |
-| spawn      | `[name]`            |         | Spawn object in front of player      |
-| spawnbot   | `[name]` or `*`     |         | Spawn a bot, ex `spawnbot bossKilla` |
-| spawnhi    |                     |         | Spawn required hideout items         |
-| spawnqi    |                     |         | Spawn items-to-find in active quests |
-| stamina    | `on` or `off`       | `off`   | Enable/Disable unlimited stamina     |
-| stash      | `on` or `off`       | `off`   | Show/Hide stashes                    |
-| status     |                     |         | Show status of all features          |
-| template   | `[name]`            |         | Search for templates by short/name   |
-| thermal    | `on` or `off`       | `off`   | Enable/Disable thermal vision        |
-| track      | `[name]` or `*`     |         | Track all items matching `name`      |
-| track      | `[name]` `<color>`  |         | Ex: track `roler` `red`              |
-| track      | `[name]` `<rgba>`   |         | Ex: track `roler` `[1,1,1,0.5]`      |
-| trackr     | same as `track`     |         | Track rare items only                |
-| tracksr    | same as `track`     |         | Track super rare items only          |
-| tracklist  |                     |         | Show tracked items                   |
-| untrack    | `[name]` or `*`     |         | Untrack a `name` or `*` for all      |
-| wallshoot  | `on` or `off`       | `on`    | Enable/Disable shoot through walls   |
+Install .NET SDK 10 and use an already initialized SPT 4.1.6 installation. From this repository:
 
-## Translations
+```powershell
+.\build-spt41.ps1 -GamePath 'D:\Games\SPT'
+```
 
-This trainer comes in English but we also provide French, Japanese and Chinese simplified versions. You can use the [Universal Installer](https://github.com/sailro/EscapeFromTarkov-Trainer/releases) to specify your language, using `.\Installer -l zh-cn` for Chinese simplified for instance.
+The script builds the trainer and loader, checks their exit codes and creates a ZIP under `packages/`. It **does not install into or launch the game**. Libraries are read from your supplied `GamePath`. Do not use the old upstream universal installer to fetch this port: it downloads upstream sources instead.
 
-You can also tweak or add your own language by having a look [here](https://github.com/sailro/EscapeFromTarkov-Trainer/issues/541).
+## Uninstall / rollback
+
+Close SPT, remove the two DLLs listed above from `BepInEx/plugins/SailroTrainer/`, and restore any previous `EscapeFromTarkov_Data/outline` asset. Restore and re-enable your backed-up trainer and its settings if desired. Your SPT profile and saves are not part of this package.
+
+## Troubleshooting
+
+- Failure to load: check `BepInEx/LogOutput.log` and Unity's `Player.log` for the first exception; include the exact EFT/SPT version.
+- Misaligned ESP: report resolution, upscaler/render scale, scope and whether it happens while aiming. Scope and upscaling combinations are not comprehensively tested.
+- Conflicting controls or aim: verify that only one trainer is active.
+- Build success alone does not establish runtime compatibility. Please report the feature, reproduction steps and relevant log lines, without sharing your profile or private information.
+
+## Credits and license
+
+Original trainer: **[sailro / Sebastien Lebreton](https://github.com/sailro)** and upstream contributors. See the original source headers and [MIT LICENSE](LICENSE). Original copyright notices remain unchanged. Other projects credited by upstream remain credited in its preserved documentation and source.
+
+This port is independent of sailro, SPT and Battlestate Games.

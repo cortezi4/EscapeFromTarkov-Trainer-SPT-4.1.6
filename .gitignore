@@ -211,3 +211,8 @@ GeneratedArtifacts/
 _Pvt_Extensions/
 ModelManifest.xml
 /libs/*.dll
+
+# Local game libraries, user data and generated packages
+/packages/
+GamePath.props
+*.zip
